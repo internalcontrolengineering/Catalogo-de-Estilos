@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Estilos UI Modernos + Vintage + Vanguardista</title>
+  <style>
+    /* ==========================================
+       RESET Y ESTRUCTURA BASE
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: #e0e5ec;
+      color: #2d3748;
+    }
+
+    h1 {
+      margin-bottom: 0.5rem;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    p.subtitle {
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      opacity: 0.8;
+      text-align: center;
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      max-width: 1200px;
+    }
+
+    .tab-btn {
+      padding: 0.4rem 0.75rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.7);
+      color: #333;
+    }
+
+    .tab-btn.active {
+      background-color: #2563eb;
+      color: #fff;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      padding: 2rem;
+      border-radius: 20px;
+    }
+
+    .app-title {
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      padding: 0.7rem 0.9rem;
+      border: 1px solid transparent;
+      outline: none;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    .btn-submit {
+      padding: 0.75rem;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+    }
+
+    .contacts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .contact-card {
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-info h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-info p {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 0.2rem 0.5rem;
+    }
+
+    /* ==========================================
+       1-27 ESTILOS ANTERIORES
+       ========================================== */
+    body.theme-neumorphism { background-color: #e0e5ec; color: #2d3748; }
+    .theme-neumorphism .app-container { background: #e0e5ec; box-shadow: 9px 9px 16px #a3b1c6, -9px -9px 16px #ffffff; }
+    .theme-neumorphism input { background: #e0e5ec; border-radius: 10px; box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff; color: #2d3748; }
+    .theme-neumorphism .btn-submit { background: #e0e5ec; border-radius: 10px; color: #3182ce; box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff; }
+    .theme-neumorphism .contact-card { background: #e0e5ec; border-radius: 12px; box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff; }
+
+    body.theme-glassmorphism { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; }
+    .theme-glassmorphism .app-container { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25); }
+    .theme-glassmorphism input { background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; color: #fff; }
+    .theme-glassmorphism .btn-submit { background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; border-radius: 8px; }
+    .theme-glassmorphism .contact-card { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; }
+
+    body.theme-material { background-color: #f5f5f5; color: #212121; }
+    .theme-material .app-container { background: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+    .theme-material input { border-bottom: 2px solid #6200ee; background: #f8f9fa; border-radius: 4px 4px 0 0; }
+    .theme-material .btn-submit { background: #6200ee; color: #ffffff; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); text-transform: uppercase; }
+    .theme-material .contact-card { background: #ffffff; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
+    body.theme-flat { background-color: #2c3e50; color: #ecf0f1; }
+    .theme-flat .app-container { background: #34495e; border-radius: 0px; }
+    .theme-flat input { background: #2c3e50; color: #ecf0f1; border-radius: 0px; }
+    .theme-flat .btn-submit { background: #e74c3c; color: #ffffff; border-radius: 0px; }
+    .theme-flat .contact-card { background: #1abc9c; color: #ffffff; border-radius: 0px; }
+
+    body.theme-claymorphism { background-color: #f0f4f8; color: #2d3748; }
+    .theme-claymorphism .app-container { background: #ffffff; border-radius: 30px; box-shadow: 10px 10px 20px #d1d9e6, -10px -10px 20px #ffffff, inset 2px 2px 4px rgba(255,255,255,0.7); }
+    .theme-claymorphism input { background: #f0f4f8; border-radius: 20px; box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff; }
+    .theme-claymorphism .btn-submit { background: #ff7675; color: white; border-radius: 25px; box-shadow: 6px 6px 12px #d1d9e6, inset 2px 2px 4px rgba(255,255,255,0.5); }
+    .theme-claymorphism .contact-card { background: #74b9ff; color: white; border-radius: 20px; box-shadow: 6px 6px 12px #d1d9e6, inset 2px 2px 4px rgba(255,255,255,0.4); }
+
+    body.theme-neobrutalism { background-color: #fef08a; color: #000; }
+    .theme-neobrutalism .app-container { background: #ffffff; border: 3px solid #000; box-shadow: 6px 6px 0px #000; border-radius: 0; }
+    .theme-neobrutalism input { border: 3px solid #000; background: #fff; border-radius: 0; }
+    .theme-neobrutalism .btn-submit { background: #a855f7; color: #fff; border: 3px solid #000; box-shadow: 4px 4px 0px #000; border-radius: 0; }
+    .theme-neobrutalism .contact-card { background: #2dd4bf; border: 3px solid #000; box-shadow: 4px 4px 0px #000; color: #000; border-radius: 0; }
+
+    body.theme-darkmode { background-color: #000000; color: #e5e7eb; }
+    .theme-darkmode .app-container { background: #111827; border: 1px solid #1f2937; border-radius: 16px; }
+    .theme-darkmode input { background: #1f2937; border: 1px solid #374151; color: #fff; border-radius: 8px; }
+    .theme-darkmode .btn-submit { background: #3b82f6; color: #fff; border-radius: 8px; }
+    .theme-darkmode .contact-card { background: #1f2937; border: 1px solid #374151; border-radius: 8px; }
+
+    body.theme-swiss { background-color: #f4f4f0; color: #111; font-family: 'Helvetica Neue', Arial, sans-serif; }
+    .theme-swiss .app-container { background: #ffffff; border-top: 8px solid #e63946; border-radius: 0; padding: 2.5rem; }
+    .theme-swiss input { border: 1px solid #111; border-radius: 0; font-family: monospace; }
+    .theme-swiss .btn-submit { background: #111; color: #fff; border-radius: 0; text-transform: uppercase; letter-spacing: 2px; }
+    .theme-swiss .contact-card { border-bottom: 2px solid #111; border-radius: 0; background: transparent; padding-left: 0; padding-right: 0; }
+
+    body.theme-cyberpunk { background-color: #0d0221; color: #00f5d4; font-family: monospace; }
+    .theme-cyberpunk .app-container { background: #150535; border: 2px solid #ff007f; box-shadow: 0 0 15px #ff007f; border-radius: 4px; }
+    .theme-cyberpunk input { background: #0d0221; border: 1px solid #00f5d4; color: #ff007f; border-radius: 0; }
+    .theme-cyberpunk .btn-submit { background: #ff007f; color: #0d0221; font-weight: bold; border-radius: 0; box-shadow: 0 0 10px #ff007f; }
+    .theme-cyberpunk .contact-card { background: #0d0221; border: 1px solid #00f5d4; box-shadow: 0 0 8px #00f5d4; }
+
+    body.theme-bento { background-color: #f3f4f6; color: #1f2937; }
+    .theme-bento .app-container { background: #ffffff; border-radius: 28px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); padding: 2rem; }
+    .theme-bento input { background: #f9fafb; border: 1px solid #e5e5e5; border-radius: 14px; }
+    .theme-bento .btn-submit { background: #000000; color: #ffffff; border-radius: 14px; }
+    .theme-bento .contact-card { background: #f9fafb; border-radius: 16px; border: 1px solid #f3f4f6; }
+
+    body.theme-vaporwave { background-color: #008080; color: #000000; font-family: 'MS Sans Serif', Tahoma, sans-serif; }
+    .theme-vaporwave .app-container { background: #c0c0c0; border: 3px outset #ffffff; border-radius: 0; }
+    .theme-vaporwave input { background: #ffffff; border: 2px inset #7d7d7d; border-radius: 0; }
+    .theme-vaporwave .btn-submit { background: #c0c0c0; border: 2px outset #ffffff; color: #000; border-radius: 0; }
+    .theme-vaporwave .contact-card { background: #000080; color: #ffffff; border: 2px inset #ffffff; border-radius: 0; }
+
+    body.theme-monochrome { background-color: #ffffff; color: #171717; }
+    .theme-monochrome .app-container { background: #ffffff; border: 1px solid #171717; border-radius: 0; }
+    .theme-monochrome input { background: #ffffff; border: 1px solid #171717; border-radius: 0; }
+    .theme-monochrome .btn-submit { background: #171717; color: #ffffff; border-radius: 0; }
+    .theme-monochrome .contact-card { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 0; }
+
+    body.theme-aurora { background: radial-gradient(circle at 20% 20%, #ff007f 0%, transparent 40%), radial-gradient(circle at 80% 80%, #00f5d4 0%, transparent 40%), radial-gradient(circle at 50% 50%, #7b2cbf 0%, transparent 50%), #0b091a; color: #ffffff; }
+    .theme-aurora .app-container { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+    .theme-aurora input { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; border-radius: 12px; }
+    .theme-aurora .btn-submit { background: linear-gradient(90deg, #ff007f, #7b2cbf, #00f5d4); color: #fff; border-radius: 12px; }
+    .theme-aurora .contact-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; }
+
+    body.theme-pixelart { background-color: #212529; color: #f8f9fa; font-family: 'Courier New', Courier, monospace; }
+    .theme-pixelart .app-container { background: #343a40; border: 4px solid #f8f9fa; border-radius: 0; box-shadow: 8px 8px 0px #000; }
+    .theme-pixelart input { background: #212529; border: 3px solid #f8f9fa; color: #ffc107; font-family: monospace; border-radius: 0; }
+    .theme-pixelart .btn-submit { background: #28a745; color: #fff; border: 3px solid #f8f9fa; font-family: monospace; border-radius: 0; }
+    .theme-pixelart .contact-card { background: #495057; border: 3px solid #f8f9fa; border-radius: 0; }
+
+    body.theme-editorial { background-color: #fcfbf7; color: #2b2b2b; font-family: 'Georgia', serif; }
+    .theme-editorial .app-container { background: #f7f4eb; border: 1px solid #d8d3c5; border-radius: 0; padding: 2.5rem; }
+    .theme-editorial input { background: transparent; border: none; border-bottom: 1px solid #2b2b2b; font-family: 'Georgia', serif; font-style: italic; border-radius: 0; }
+    .theme-editorial .btn-submit { background: #2b2b2b; color: #fcfbf7; font-family: 'Georgia', serif; border-radius: 0; }
+    .theme-editorial .contact-card { background: transparent; border-bottom: 1px dotted #8c857b; border-radius: 0; }
+
+    body.theme-spatial { background: radial-gradient(circle, #2c3e50 0%, #000000 100%); color: #ffffff; }
+    .theme-spatial .app-container { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(40px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 36px; box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+    .theme-spatial input { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: #fff; }
+    .theme-spatial .btn-submit { background: rgba(255, 255, 255, 0.9); color: #000; border-radius: 20px; }
+    .theme-spatial .contact-card { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 20px; }
+
+    body.theme-memphis { background-color: #ffde59; color: #000000; }
+    .theme-memphis .app-container { background: #ff66c4; border: 4px solid #000; box-shadow: 8px 8px 0px #5ce1e6; border-radius: 0; }
+    .theme-memphis input { background: #ffffff; border: 3px solid #000; border-radius: 0; }
+    .theme-memphis .btn-submit { background: #5ce1e6; color: #000; border: 3px solid #000; box-shadow: 4px 4px 0px #000; border-radius: 0; }
+    .theme-memphis .contact-card { background: #ffffff; border: 3px solid #000; border-radius: 0; box-shadow: 4px 4px 0px #000; }
+
+    body.theme-highcontrast { background-color: #000000; color: #ffff00; font-weight: bold; }
+    .theme-highcontrast .app-container { background: #000000; border: 4px solid #ffff00; border-radius: 0; }
+    .theme-highcontrast input { background: #000000; border: 3px solid #ffffff; color: #ffffff; border-radius: 0; }
+    .theme-highcontrast .btn-submit { background: #ffff00; color: #000000; border: 3px solid #ffffff; border-radius: 0; }
+    .theme-highcontrast .contact-card { background: #000000; border: 3px solid #00ffff; color: #00ffff; border-radius: 0; }
+
+    body.theme-doodle { background-color: #fffdf0; color: #2c2c2c; font-family: 'Comic Sans MS', cursive; }
+    .theme-doodle .app-container { background: #ffffff; border: 3px solid #2c2c2c; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; box-shadow: 3px 5px 0px #2c2c2c; }
+    .theme-doodle input { border: 2px solid #2c2c2c; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; background: #fffdf0; }
+    .theme-doodle .btn-submit { background: #ffb703; color: #2c2c2c; border: 2px solid #2c2c2c; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; }
+    .theme-doodle .contact-card { background: #fb8500; color: #fff; border: 2px solid #2c2c2c; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; }
+
+    body.theme-industrial { background-color: #1a1d20; color: #a0aab2; }
+    .theme-industrial .app-container { background: #22262a; border: 1px solid #343a40; border-left: 4px solid #ff9f1c; border-radius: 4px; }
+    .theme-industrial input { background: #141619; border: 1px solid #343a40; color: #e9ecef; border-radius: 2px; }
+    .theme-industrial .btn-submit { background: #ff9f1c; color: #000; border-radius: 2px; }
+    .theme-industrial .contact-card { background: #181b1d; border: 1px solid #2b3035; border-left: 3px solid #2ec4b6; border-radius: 2px; }
+
+    body.theme-darkglass { background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 100%); color: #e2e8f0; }
+    .theme-darkglass .app-container { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; }
+    .theme-darkglass input { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; border-radius: 10px; }
+    .theme-darkglass .btn-submit { background: rgba(99, 102, 241, 0.8); color: #fff; border-radius: 10px; }
+    .theme-darkglass .contact-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
+
+    body.theme-pastel { background-color: #fae1dd; color: #5e503f; }
+    .theme-pastel .app-container { background: #ffe5ec; border-radius: 24px; box-shadow: 0 10px 25px rgba(216, 180, 200, 0.4); }
+    .theme-pastel input { background: #ffffff; border: 1px solid #fcd5ce; color: #5e503f; border-radius: 14px; }
+    .theme-pastel .btn-submit { background: #f8ad9d; color: #ffffff; border-radius: 14px; }
+    .theme-pastel .contact-card { background: #fbc4ab; color: #5e503f; border-radius: 16px; }
+
+    body.theme-glitch { background-color: #050505; color: #00ff66; font-family: monospace; }
+    .theme-glitch .app-container { background: #111111; border: 2px solid #ff0055; box-shadow: -4px 0px 0px #00ffff, 4px 0px 0px #ff0055; border-radius: 0; }
+    .theme-glitch input { background: #000; border: 1px solid #00ff66; color: #00ff66; border-radius: 0; }
+    .theme-glitch .btn-submit { background: #00ffff; color: #000; border-radius: 0; box-shadow: 3px 3px 0px #ff0055; }
+    .theme-glitch .contact-card { background: #1a1a1a; border-left: 4px solid #ff0055; border-right: 4px solid #00ffff; border-radius: 0; }
+
+    body.theme-nature { background-color: #e9edc9; color: #333d29; }
+    .theme-nature .app-container { background: #fefae0; border-radius: 30px 10px 30px 10px; box-shadow: 0 10px 20px rgba(88, 129, 87, 0.15); }
+    .theme-nature input { background: #e9edc9; border: 1px solid #ccd5ae; border-radius: 15px 5px 15px 5px; color: #333d29; }
+    .theme-nature .btn-submit { background: #a3b18a; color: #fff; border-radius: 15px 5px 15px 5px; }
+    .theme-nature .contact-card { background: #dda15e; color: #fff; border-radius: 15px 5px 15px 5px; }
+
+    body.theme-gradientpop { background: linear-gradient(120deg, #845ec2, #d65db1, #ff6f91); color: #ffffff; }
+    .theme-gradientpop .app-container { background: rgba(255, 255, 255, 0.95); color: #2c2c2c; border-radius: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .theme-gradientpop input { background: #fbeaff; border: 1px solid #e3c9ff; border-radius: 12px; }
+    .theme-gradientpop .btn-submit { background: linear-gradient(45deg, #ff6f91, #ff9671); color: #fff; border-radius: 12px; }
+    .theme-gradientpop .contact-card { background: #fbeaff; border-radius: 16px; color: #845ec2; }
+
+    body.theme-liquidglass { background: linear-gradient(45deg, #11998e, #38ef7d); color: #ffffff; }
+    .theme-liquidglass .app-container { background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 35px; }
+    .theme-liquidglass input { background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 20px; color: #000; }
+    .theme-liquidglass .btn-submit { background: #ffffff; color: #11998e; border-radius: 20px; }
+    .theme-liquidglass .contact-card { background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 22px; }
+
+    body.theme-luxury { background-color: #121212; color: #d4af37; font-family: 'Cinzel', serif; }
+    .theme-luxury .app-container { background: #1a1a1a; border: 1px solid #d4af37; border-radius: 4px; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15); }
+    .theme-luxury input { background: #0a0a0a; border: 1px solid #8c6d23; color: #f3e5ab; border-radius: 0; }
+    .theme-luxury .btn-submit { background: linear-gradient(135deg, #b8860b, #d4af37, #e6ca65); color: #000; border-radius: 0; font-weight: bold; }
+    .theme-luxury .contact-card { background: #0f0f0f; border: 1px solid #4a3b10; border-radius: 2px; }
+
+    /* 28-50: ESTILOS PREVIOS (MANTENIDOS) */
+    body.theme-minecraft { background-color: #4a7c59; color: #ffffff; font-family: 'Courier New', monospace; image-rendering: pixelated; }
+    .theme-minecraft .app-container { background: #5c4033; border: 6px solid #3b2a20; box-shadow: inset -6px -6px 0px #271a13, inset 6px 6px 0px #8b6848, 8px 8px 0px #000; border-radius: 0; }
+    .theme-minecraft input { background: #271a13; border: 4px solid #140d09; color: #55ff55; font-family: monospace; font-weight: bold; border-radius: 0; box-shadow: inset 4px 4px 0px #000; }
+    .theme-minecraft .btn-submit { background: #707070; color: #ffffff; border: 4px solid #000; box-shadow: inset -4px -4px 0px #303030, inset 4px 4px 0px #a0a0a0; font-family: monospace; font-weight: bold; border-radius: 0; text-shadow: 2px 2px #000; }
+    .theme-minecraft .btn-submit:active { box-shadow: inset 4px 4px 0px #303030; }
+    .theme-minecraft .contact-card { background: #8b6848; border: 4px solid #3b2a20; box-shadow: inset -4px -4px 0px #5c4033, inset 4px 4px 0px #a6815c; border-radius: 0; }
+    .theme-minecraft .btn-delete { color: #ff5555; text-shadow: 2px 2px #000; }
+
+    body.theme-skeuomorphism { background: linear-gradient(to bottom, #8998a6, #607180); color: #222; }
+    .theme-skeuomorphism .app-container { background: linear-gradient(to bottom, #f0f0f0 0%, #c8c8c8 100%); border: 1px solid #777; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 1px 0 #fff; }
+    .theme-skeuomorphism input { background: linear-gradient(to bottom, #e0e0e0, #ffffff); border: 1px solid #888; border-radius: 6px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); color: #000; }
+    .theme-skeuomorphism .btn-submit { background: linear-gradient(to bottom, #007aff 0%, #0051bab 100%); color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,0.5); border: 1px solid #003d99; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.4); }
+    .theme-skeuomorphism .contact-card { background: linear-gradient(to bottom, #ffffff, #e6e6e6); border: 1px solid #b3b3b3; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.15), inset 0 1px 0 #fff; }
+
+    body.theme-terminal { background-color: #0c0c0c; color: #00ff00; font-family: 'Courier New', monospace; }
+    .theme-terminal .app-container { background: #000000; border: 2px solid #00ff00; box-shadow: 0 0 15px rgba(0, 255, 0, 0.3); border-radius: 0; }
+    .theme-terminal input { background: #0c0c0c; border: 1px solid #00ff00; color: #00ff00; font-family: monospace; border-radius: 0; }
+    .theme-terminal .btn-submit { background: #00ff00; color: #000; font-family: monospace; font-weight: bold; border-radius: 0; }
+    .theme-terminal .contact-card { background: #000000; border: 1px dashed #00ff00; border-radius: 0; }
+
+    body.theme-popart { background-color: #ff0055; color: #000; }
+    .theme-popart .app-container { background: #ffff00; border: 4px solid #000; box-shadow: 8px 8px 0px #00ffff; border-radius: 0; }
+    .theme-popart input { background: #fff; border: 3px solid #000; font-weight: bold; border-radius: 0; }
+    .theme-popart .btn-submit { background: #00ffff; color: #000; border: 3px solid #000; font-size: 1.1rem; border-radius: 0; box-shadow: 4px 4px 0px #000; }
+    .theme-popart .contact-card { background: #ffffff; border: 3px solid #000; box-shadow: 4px 4px 0px #ff0055; border-radius: 0; }
+
+    body.theme-gothic { background-color: #0a050d; color: #c4b5fd; font-family: 'Georgia', serif; }
+    .theme-gothic .app-container { background: #150a1e; border: 1px solid #4c1d95; border-radius: 0; box-shadow: 0 0 25px #2e1065; }
+    .theme-gothic input { background: #0a050d; border: 1px solid #5b21b6; color: #ddd6fe; border-radius: 0; }
+    .theme-gothic .btn-submit { background: #4c1d95; color: #f3e8ff; border: 1px solid #7e22ce; border-radius: 0; font-family: 'Georgia', serif; }
+    .theme-gothic .contact-card { background: #1e112a; border: 1px solid #3b0764; border-radius: 0; }
+
+    body.theme-blueprint { background-color: #0055a5; color: #ffffff; font-family: monospace; }
+    .theme-blueprint .app-container { background: #004080; border: 2px solid #ffffff; border-radius: 0; box-shadow: 0 0 0 4px #0055a5, 0 0 0 6px #ffffff; }
+    .theme-blueprint input { background: #002b55; border: 1px solid #ffffff; color: #ffffff; font-family: monospace; border-radius: 0; }
+    .theme-blueprint .btn-submit { background: #ffffff; color: #004080; font-family: monospace; font-weight: bold; border-radius: 0; }
+    .theme-blueprint .contact-card { background: #003366; border: 1px dashed #ffffff; border-radius: 0; }
+
+    body.theme-y2k { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #1e1b4b; }
+    .theme-y2k .app-container { background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(224,231,255,0.6)); border: 2px solid #818cf8; border-radius: 30px 0 30px 0; box-shadow: 0 10px 25px rgba(99,102,241,0.3); }
+    .theme-y2k input { background: rgba(255,255,255,0.9); border: 2px solid #a5b4fc; border-radius: 20px 0 20px 0; color: #1e1b4b; }
+    .theme-y2k .btn-submit { background: linear-gradient(90deg, #6366f1, #a855f7); color: #fff; border-radius: 20px 0 20px 0; }
+    .theme-y2k .contact-card { background: rgba(255,255,255,0.8); border: 2px solid #c084fc; border-radius: 20px 0 20px 0; }
+
+    body.theme-chalkboard { background-color: #222e2a; color: #f0f0f0; font-family: 'Comic Sans MS', cursive; }
+    .theme-chalkboard .app-container { background: #1a2320; border: 8px solid #5c4033; border-radius: 4px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+    .theme-chalkboard input { background: transparent; border: 2px dashed #ffffff; color: #ffffff; border-radius: 0; }
+    .theme-chalkboard .btn-submit { background: transparent; border: 2px solid #ffff80; color: #ffff80; font-weight: bold; border-radius: 0; }
+    .theme-chalkboard .contact-card { background: transparent; border: 1px solid rgba(255,255,255,0.4); border-radius: 0; }
+
+    body.theme-newspaper { background-color: #e8e3d5; color: #1a1a1a; font-family: 'Times New Roman', serif; }
+    .theme-newspaper .app-container { background: #f2efe9; border: 2px solid #1a1a1a; border-radius: 0; padding: 2rem; }
+    .theme-newspaper input { background: #e8e3d5; border: 1px solid #1a1a1a; font-family: 'Times New Roman', serif; border-radius: 0; }
+    .theme-newspaper .btn-submit { background: #1a1a1a; color: #f2efe9; font-family: 'Times New Roman', serif; text-transform: uppercase; border-radius: 0; }
+    .theme-newspaper .contact-card { background: #f2efe9; border: 1px solid #1a1a1a; border-radius: 0; }
+
+    body.theme-cardboard { background-color: #c2a649; color: #3e2723; }
+    .theme-cardboard .app-container { background: #d7ccc8; border: 2px dashed #5d4037; border-radius: 8px; box-shadow: 5px 5px 0px #8d6e63; }
+    .theme-cardboard input { background: #efebe9; border: 1px solid #8d6e63; color: #3e2723; border-radius: 4px; }
+    .theme-cardboard .btn-submit { background: #8d6e63; color: #fff; border-radius: 4px; }
+    .theme-cardboard .contact-card { background: #bcaaa4; border: 1px solid #6d4c41; border-radius: 6px; }
+
+    body.theme-neonlight { background-color: #030712; color: #f43f5e; }
+    .theme-neonlight .app-container { background: #090d16; border: 2px solid #f43f5e; box-shadow: 0 0 15px #f43f5e, inset 0 0 15px #f43f5e; border-radius: 16px; }
+    .theme-neonlight input { background: #030712; border: 1px solid #38bdf8; color: #38bdf8; box-shadow: 0 0 8px #38bdf8; border-radius: 8px; }
+    .theme-neonlight .btn-submit { background: #f43f5e; color: #fff; border: none; box-shadow: 0 0 12px #f43f5e; border-radius: 8px; font-weight: bold; }
+    .theme-neonlight .contact-card { background: #030712; border: 1px solid #a855f7; box-shadow: 0 0 8px #a855f7; border-radius: 10px; }
+
+    body.theme-claydark { background-color: #1e1e24; color: #f1f2f6; }
+    .theme-claydark .app-container { background: #2b2d42; border-radius: 30px; box-shadow: 8px 8px 16px #151622, -8px -8px 16px #414462, inset 2px 2px 4px rgba(255,255,255,0.2); }
+    .theme-claydark input { background: #1e1e24; border-radius: 18px; box-shadow: inset 4px 4px 8px #121216, inset -4px -4px 8px #2a2a32; color: #fff; }
+    .theme-claydark .btn-submit { background: #8d99ae; color: #1e1e24; border-radius: 20px; box-shadow: 5px 5px 10px #151622, inset 2px 2px 4px rgba(255,255,255,0.4); font-weight: bold; }
+    .theme-claydark .contact-card { background: #ef233c; color: #fff; border-radius: 20px; box-shadow: 6px 6px 12px #151622, inset 2px 2px 4px rgba(255,255,255,0.3); }
+
+    body.theme-papercraft { background-color: #e2e8f0; color: #1e293b; }
+    .theme-papercraft .app-container { background: #ffffff; border-radius: 0; box-shadow: -10px 10px 0px #cbd5e1, -20px 20px 0px #94a3b8; }
+    .theme-papercraft input { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 0; }
+    .theme-papercraft .btn-submit { background: #0284c7; color: #fff; border-radius: 0; box-shadow: -4px 4px 0px #0369a1; }
+    .theme-papercraft .contact-card { background: #f1f5f9; border: 1px solid #cbd5e1; box-shadow: -4px 4px 0px #94a3b8; border-radius: 0; }
+
+    body.theme-steampunk { background-color: #2b1810; color: #d4a373; font-family: 'Georgia', serif; }
+    .theme-steampunk .app-container { background: #4a2810; border: 4px solid #b07d50; box-shadow: inset 0 0 15px #1a0f0a, 0 8px 20px #000; border-radius: 8px; }
+    .theme-steampunk input { background: #1a0f0a; border: 2px solid #8c5a2b; color: #f4a261; border-radius: 4px; }
+    .theme-steampunk .btn-submit { background: linear-gradient(to bottom, #b07d50, #8c5a2b); color: #1a0f0a; font-weight: bold; border: 1px solid #d4a373; border-radius: 4px; }
+    .theme-steampunk .contact-card { background: #2b1810; border: 1px solid #8c5a2b; border-radius: 6px; }
+
+    body.theme-synthwave { background: linear-gradient(to bottom, #241442, #0f051d); color: #ff71ce; font-family: sans-serif; }
+    .theme-synthwave .app-container { background: rgba(36, 20, 66, 0.8); border: 2px solid #01cdfe; box-shadow: 0 0 15px #01cdfe; border-radius: 12px; }
+    .theme-synthwave input { background: #0f051d; border: 1px solid #ff71ce; color: #01cdfe; border-radius: 6px; }
+    .theme-synthwave .btn-submit { background: linear-gradient(90deg, #ff71ce, #01cdfe); color: #000; font-weight: bold; border-radius: 6px; }
+    .theme-synthwave .contact-card { background: #18092e; border: 1px solid #05ffa1; box-shadow: 0 0 8px #05ffa1; border-radius: 8px; }
+
+    body.theme-retroarcade { background-color: #120024; color: #fff; font-family: 'Courier New', monospace; }
+    .theme-retroarcade .app-container { background: #240046; border: 4px solid #ff9e00; box-shadow: 6px 6px 0px #7b2cbf; border-radius: 0; }
+    .theme-retroarcade input { background: #10002b; border: 2px solid #e0aaff; color: #ff9e00; border-radius: 0; }
+    .theme-retroarcade .btn-submit { background: #ff0054; color: #fff; border: 2px solid #fff; font-weight: bold; border-radius: 0; }
+    .theme-retroarcade .contact-card { background: #3c096c; border: 2px solid #9d4edd; border-radius: 0; }
+
+    body.theme-brutalismraw { background-color: #808080; color: #000; font-family: Arial, sans-serif; }
+    .theme-brutalismraw .app-container { background: #c0c0c0; border: 5px solid #000; border-radius: 0; }
+    .theme-brutalismraw input { background: #fff; border: 4px solid #000; border-radius: 0; font-size: 1rem; }
+    .theme-brutalismraw .btn-submit { background: #ff0000; color: #fff; border: 4px solid #000; font-size: 1.2rem; font-weight: 900; border-radius: 0; }
+    .theme-brutalismraw .contact-card { background: #ffff00; border: 4px solid #000; border-radius: 0; }
+
+    body.theme-hologram { background-color: #020617; color: #38bdf8; font-family: monospace; }
+    .theme-hologram .app-container { background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.4); box-shadow: 0 0 20px rgba(56, 189, 248, 0.2); border-radius: 12px; }
+    .theme-hologram input { background: rgba(56, 189, 248, 0.1); border: 1px solid #38bdf8; color: #e0f2fe; border-radius: 6px; }
+    .theme-hologram .btn-submit { background: rgba(56, 189, 248, 0.3); color: #38bdf8; border: 1px solid #38bdf8; border-radius: 6px; text-shadow: 0 0 5px #38bdf8; }
+    .theme-hologram .contact-card { background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; }
+
+    body.theme-cozycottage { background-color: #f7fee7; color: #3f6212; font-family: serif; }
+    .theme-cozycottage .app-container { background: #ecfccb; border: 2px solid #a3e635; border-radius: 20px; box-shadow: 0 8px 16px rgba(101, 163, 13, 0.15); }
+    .theme-cozycottage input { background: #ffffff; border: 1px solid #bef264; color: #3f6212; border-radius: 12px; }
+    .theme-cozycottage .btn-submit { background: #65a30d; color: #fff; border-radius: 12px; }
+    .theme-cozycottage .contact-card { background: #d9f99d; border-radius: 14px; }
+
+    body.theme-matrix { background-color: #000000; color: #00ff41; font-family: monospace; }
+    .theme-matrix .app-container { background: #000a00; border: 1px solid #00ff41; box-shadow: 0 0 10px #003b00; border-radius: 0; }
+    .theme-matrix input { background: #000000; border: 1px solid #008f11; color: #00ff41; border-radius: 0; }
+    .theme-matrix .btn-submit { background: #008f11; color: #000; font-weight: bold; border-radius: 0; }
+    .theme-matrix .contact-card { background: #001100; border: 1px solid #008f11; border-radius: 0; }
+
+    body.theme-watercolor { background: linear-gradient(135deg, #a5f3fc 0%, #fbcfe8 50%, #fef08a 100%); color: #334155; }
+    .theme-watercolor .app-container { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(8px); border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    .theme-watercolor input { background: rgba(255, 255, 255, 0.8); border: 1px solid #cbd5e1; border-radius: 16px; }
+    .theme-watercolor .btn-submit { background: #f472b6; color: #fff; border-radius: 16px; }
+    .theme-watercolor .contact-card { background: rgba(255, 255, 255, 0.6); border-radius: 18px; }
+
+    body.theme-cyberpunkdark { background-color: #12131a; color: #f59e0b; font-family: monospace; }
+    .theme-cyberpunkdark .app-container { background: #1c1e29; border: 2px solid #f59e0b; border-left: 8px solid #f59e0b; border-radius: 0; }
+    .theme-cyberpunkdark input { background: #12131a; border: 1px solid #f59e0b; color: #fbbf24; border-radius: 0; }
+    .theme-cyberpunkdark .btn-submit { background: #f59e0b; color: #000; font-weight: bold; border-radius: 0; }
+    .theme-cyberpunkdark .contact-card { background: #12131a; border: 1px solid #374151; border-left: 4px solid #ef4444; border-radius: 0; }
+
+    body.theme-minimalglass { background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); color: #0f172a; }
+    .theme-minimalglass .app-container { background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+    .theme-minimalglass input { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 12px; color: #0f172a; }
+    .theme-minimalglass .btn-submit { background: #0f172a; color: #fff; border-radius: 12px; }
+    .theme-minimalglass .contact-card { background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 14px; }
+
+    /* ==========================================
+       51-100 NUEVOS ESTILOS (50 adicionales)
+       ========================================== */
+
+    /* 51: ACID WAVE */
+    body.theme-acidwave { background: repeating-linear-gradient(45deg, #ff006e, #fb5607, #ffbe0b, #3a86ff, #8338ec); background-size: 400% 400%; animation: acidAnim 8s ease infinite; color: #fff; }
+    @keyframes acidAnim { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .theme-acidwave .app-container { background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); border: 2px solid #ff006e; border-radius: 0; }
+    .theme-acidwave input { background: rgba(0,0,0,0.5); border: 1px solid #ffbe0b; color: #fff; border-radius: 0; }
+    .theme-acidwave .btn-submit { background: #ff006e; color: #fff; border: none; border-radius: 0; }
+    .theme-acidwave .contact-card { background: rgba(0,0,0,0.3); border: 1px solid #3a86ff; border-radius: 0; }
+
+    /* 52: BAUHAUS */
+    body.theme-bauhaus { background-color: #f9f6f0; color: #1a1a1a; font-family: 'Georgia', serif; }
+    .theme-bauhaus .app-container { background: #ffffff; border: 8px solid #e63946; border-radius: 0; box-shadow: 12px 12px 0px #457b9d; }
+    .theme-bauhaus input { border: 2px solid #1d3557; border-radius: 0; background: #f1faee; }
+    .theme-bauhaus .btn-submit { background: #e63946; color: #fff; border-radius: 0; font-weight: bold; text-transform: uppercase; }
+    .theme-bauhaus .contact-card { background: #f1faee; border-left: 6px solid #457b9d; border-radius: 0; }
+
+    /* 53: SUNSET */
+    body.theme-sunset { background: linear-gradient(135deg, #f12711, #f5af19); color: #fff; }
+    .theme-sunset .app-container { background: rgba(0,0,0,0.3); backdrop-filter: blur(12px); border-radius: 40px 0 40px 0; border: 1px solid rgba(255,255,255,0.3); }
+    .theme-sunset input { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px 0 20px 0; color: #fff; }
+    .theme-sunset .btn-submit { background: #f5af19; color: #000; border-radius: 20px 0 20px 0; }
+    .theme-sunset .contact-card { background: rgba(255,255,255,0.1); border-radius: 20px 0 20px 0; border: 1px solid rgba(255,255,255,0.2); }
+
+    /* 54: OCEAN DEEP */
+    body.theme-ocean { background: linear-gradient(180deg, #0a192f, #0f3460); color: #a8d8ea; }
+    .theme-ocean .app-container { background: rgba(10,25,47,0.8); border: 1px solid #2a6f97; border-radius: 30px; box-shadow: 0 0 25px #2a6f97; }
+    .theme-ocean input { background: #0a192f; border: 1px solid #2a6f97; color: #a8d8ea; border-radius: 12px; }
+    .theme-ocean .btn-submit { background: #1f7a8c; color: #fff; border-radius: 12px; }
+    .theme-ocean .contact-card { background: #0a192f; border: 1px solid #2a6f97; border-radius: 14px; }
+
+    /* 55: DREAMY */
+    body.theme-dreamy { background: radial-gradient(circle at 30% 30%, #fbc2eb, #a6c1ee); color: #2d3436; }
+    .theme-dreamy .app-container { background: rgba(255,255,255,0.4); backdrop-filter: blur(20px); border-radius: 30px; border: 1px solid rgba(255,255,255,0.5); }
+    .theme-dreamy input { background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.8); border-radius: 16px; }
+    .theme-dreamy .btn-submit { background: #a29bfe; color: #fff; border-radius: 16px; }
+    .theme-dreamy .contact-card { background: rgba(255,255,255,0.3); border-radius: 18px; }
+
+    /* 56: GRAFFITI */
+    body.theme-graffiti { background-color: #1a1a1a; color: #f0f0f0; font-family: 'Courier New', monospace; }
+    .theme-graffiti .app-container { background: #2d2d2d; border: 4px solid #ff007f; border-radius: 0; box-shadow: 10px 10px 0px #00ff7f, -5px -5px 0px #ffaa00; }
+    .theme-graffiti input { background: #1a1a1a; border: 2px solid #ff007f; color: #00ff7f; border-radius: 0; }
+    .theme-graffiti .btn-submit { background: #ffaa00; color: #000; border: none; border-radius: 0; font-weight: bold; }
+    .theme-graffiti .contact-card { background: #1a1a1a; border-left: 8px solid #ff007f; border-radius: 0; }
+
+    /* 57: AVANT GARDE */
+    body.theme-avantgarde { background-color: #f0ece3; color: #2b2b2b; font-family: 'Times New Roman', serif; }
+    .theme-avantgarde .app-container { background: #ffffff; border: 2px solid #000; border-radius: 0; transform: rotate(-0.5deg); box-shadow: 15px 15px 0px #e63946; }
+    .theme-avantgarde input { border: 1px solid #000; border-radius: 0; background: #f0ece3; font-style: italic; }
+    .theme-avantgarde .btn-submit { background: #000; color: #fff; border-radius: 0; text-transform: uppercase; letter-spacing: 4px; }
+    .theme-avantgarde .contact-card { background: #f0ece3; border: 1px solid #000; border-radius: 0; }
+
+    /* 58: CANDY */
+    body.theme-candy { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: #fff; }
+    .theme-candy .app-container { background: rgba(255,255,255,0.15); backdrop-filter: blur(15px); border-radius: 50px 10px 50px 10px; border: 2px solid rgba(255,255,255,0.3); }
+    .theme-candy input { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); border-radius: 30px 5px 30px 5px; color: #fff; }
+    .theme-candy .btn-submit { background: #f5576c; color: #fff; border-radius: 30px 5px 30px 5px; }
+    .theme-candy .contact-card { background: rgba(255,255,255,0.1); border-radius: 30px 5px 30px 5px; }
+
+    /* 59: DARK ACADEMIA */
+    body.theme-darkacademia { background: #1e1a17; color: #d4c5a0; font-family: 'Georgia', serif; }
+    .theme-darkacademia .app-container { background: #2b241f; border: 1px solid #8b7b62; border-radius: 0; box-shadow: inset 0 0 30px #0a0807; }
+    .theme-darkacademia input { background: #1e1a17; border: 1px solid #8b7b62; color: #d4c5a0; border-radius: 0; }
+    .theme-darkacademia .btn-submit { background: #8b7b62; color: #1e1a17; border-radius: 0; font-weight: bold; }
+    .theme-darkacademia .contact-card { background: #1e1a17; border: 1px solid #5c4f3f; border-radius: 0; }
+
+    /* 60: ZEN */
+    body.theme-zen { background: #e9f5f0; color: #2d4a3e; }
+    .theme-zen .app-container { background: #f4faf7; border-radius: 40px 10px 40px 10px; box-shadow: 0 15px 30px rgba(0,0,0,0.03); }
+    .theme-zen input { background: #e9f5f0; border: 1px solid #b8d9c9; border-radius: 20px 5px 20px 5px; color: #2d4a3e; }
+    .theme-zen .btn-submit { background: #7fa99b; color: #fff; border-radius: 20px 5px 20px 5px; }
+    .theme-zen .contact-card { background: #e9f5f0; border-radius: 20px 5px 20px 5px; }
+
+    /* 61: RETRO WAVE 2 */
+    body.theme-retrowave2 { background: #0d0221; color: #ff00cc; font-family: monospace; }
+    .theme-retrowave2 .app-container { background: #1a0033; border: 3px solid #00ffff; box-shadow: 0 0 25px #00ffff; border-radius: 0; }
+    .theme-retrowave2 input { background: #0d0221; border: 1px solid #ff00cc; color: #00ffff; border-radius: 0; }
+    .theme-retrowave2 .btn-submit { background: #ff00cc; color: #0d0221; border: none; border-radius: 0; }
+    .theme-retrowave2 .contact-card { background: #0d0221; border: 1px solid #ff00cc; border-radius: 0; }
+
+    /* 62: SNOW */
+    body.theme-snow { background: #f0f4f8; color: #1e293b; }
+    .theme-snow .app-container { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.9); border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+    .theme-snow input { background: rgba(255,255,255,0.9); border: 1px solid #e2e8f0; border-radius: 14px; }
+    .theme-snow .btn-submit { background: #475569; color: #fff; border-radius: 14px; }
+    .theme-snow .contact-card { background: rgba(255,255,255,0.6); border-radius: 16px; }
+
+    /* 63: ELEGANT DARK */
+    body.theme-elegantdark { background: #0f0f12; color: #e2e8f0; font-family: 'Georgia', serif; }
+    .theme-elegantdark .app-container { background: #1a1a20; border: 1px solid #2d2d3a; border-radius: 0; }
+    .theme-elegantdark input { background: #0f0f12; border: 1px solid #2d2d3a; color: #e2e8f0; border-radius: 0; }
+    .theme-elegantdark .btn-submit { background: #cba135; color: #0f0f12; border-radius: 0; font-weight: bold; }
+    .theme-elegantdark .contact-card { background: #0f0f12; border: 1px solid #2d2d3a; border-radius: 0; }
+
+    /* 64: VINTAGE 70s */
+    body.theme-vintage70s { background: #e6d5b8; color: #4a3728; font-family: 'Courier New', monospace; }
+    .theme-vintage70s .app-container { background: #f5ebd6; border: 3px solid #b87c4b; border-radius: 0; box-shadow: 8px 8px 0px #8c5a35; }
+    .theme-vintage70s input { background: #f5ebd6; border: 2px solid #b87c4b; border-radius: 0; }
+    .theme-vintage70s .btn-submit { background: #b87c4b; color: #fff; border-radius: 0; }
+    .theme-vintage70s .contact-card { background: #f5ebd6; border: 2px solid #b87c4b; border-radius: 0; }
+
+    /* 65: SPACE */
+    body.theme-space { background: radial-gradient(ellipse at 20% 50%, #0a0e27, #000000); color: #c4b5fd; }
+    .theme-space .app-container { background: rgba(10,14,39,0.7); border: 1px solid #4c1d95; border-radius: 30px; box-shadow: 0 0 30px #4c1d95; }
+    .theme-space input { background: #0a0e27; border: 1px solid #7c3aed; color: #c4b5fd; border-radius: 12px; }
+    .theme-space .btn-submit { background: #7c3aed; color: #fff; border-radius: 12px; }
+    .theme-space .contact-card { background: #0a0e27; border: 1px solid #7c3aed; border-radius: 14px; }
+
+    /* 66: COFFEE */
+    body.theme-coffee { background: #3e2c1b; color: #d4a373; font-family: 'Georgia', serif; }
+    .theme-coffee .app-container { background: #4f3a26; border: 2px solid #b07d50; border-radius: 20px 5px 20px 5px; box-shadow: 5px 5px 0px #1a0f0a; }
+    .theme-coffee input { background: #3e2c1b; border: 1px solid #b07d50; color: #d4a373; border-radius: 10px 2px 10px 2px; }
+    .theme-coffee .btn-submit { background: #b07d50; color: #1a0f0a; border-radius: 10px 2px 10px 2px; }
+    .theme-coffee .contact-card { background: #3e2c1b; border: 1px solid #b07d50; border-radius: 10px 2px 10px 2px; }
+
+    /* 67: LIQUID METAL */
+    body.theme-liquidmetal { background: linear-gradient(45deg, #2b2d42, #8d99ae); color: #edf2f4; }
+    .theme-liquidmetal .app-container { background: rgba(43,45,66,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .theme-liquidmetal input { background: rgba(43,45,66,0.5); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; color: #edf2f4; }
+    .theme-liquidmetal .btn-submit { background: #8d99ae; color: #2b2d42; border-radius: 16px; }
+    .theme-liquidmetal .contact-card { background: rgba(43,45,66,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; }
+
+    /* 68: SAND */
+    body.theme-sand { background: #e6d5b8; color: #5c4a3d; }
+    .theme-sand .app-container { background: #f5ebd6; border-radius: 20px; box-shadow: 0 10px 20px rgba(92,74,61,0.1); }
+    .theme-sand input { background: #e6d5b8; border: 1px solid #c9b396; border-radius: 10px; }
+    .theme-sand .btn-submit { background: #a88b6c; color: #fff; border-radius: 10px; }
+    .theme-sand .contact-card { background: #e6d5b8; border-radius: 12px; }
+
+    /* 69: FROST */
+    body.theme-frost { background: linear-gradient(135deg, #e2e8f0, #f1f5f9); color: #0f172a; }
+    .theme-frost .app-container { background: rgba(255,255,255,0.5); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.7); border-radius: 30px; }
+    .theme-frost input { background: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.9); border-radius: 14px; }
+    .theme-frost .btn-submit { background: #1e293b; color: #fff; border-radius: 14px; }
+    .theme-frost .contact-card { background: rgba(255,255,255,0.4); border-radius: 16px; }
+
+    /* 70: JUNGLE */
+    body.theme-jungle { background: #0f2a1f; color: #a8d5ba; font-family: 'Georgia', serif; }
+    .theme-jungle .app-container { background: #1a3a2a; border: 2px solid #2d6a4f; border-radius: 20px 0 20px 0; box-shadow: 0 0 20px #2d6a4f; }
+    .theme-jungle input { background: #0f2a1f; border: 1px solid #2d6a4f; color: #a8d5ba; border-radius: 10px 0 10px 0; }
+    .theme-jungle .btn-submit { background: #2d6a4f; color: #fff; border-radius: 10px 0 10px 0; }
+    .theme-jungle .contact-card { background: #0f2a1f; border: 1px solid #2d6a4f; border-radius: 12px 0 12px 0; }
+
+    /* 71: LAVENDER */
+    body.theme-lavender { background: #e8d5f5; color: #3b2e4a; }
+    .theme-lavender .app-container { background: #f5ecf9; border-radius: 30px; box-shadow: 0 10px 25px rgba(59,46,74,0.08); }
+    .theme-lavender input { background: #e8d5f5; border: 1px solid #d4b8e8; border-radius: 14px; }
+    .theme-lavender .btn-submit { background: #9b7bb5; color: #fff; border-radius: 14px; }
+    .theme-lavender .contact-card { background: #e8d5f5; border-radius: 16px; }
+
+    /* 72: NEO-SKELETON */
+    body.theme-neoskeleton { background: #1a1a1a; color: #e0e0e0; font-family: monospace; }
+    .theme-neoskeleton .app-container { background: #2a2a2a; border: 1px solid #3a3a3a; border-radius: 0; box-shadow: inset 0 0 30px #0a0a0a; }
+    .theme-neoskeleton input { background: #1a1a1a; border: 1px solid #3a3a3a; color: #e0e0e0; border-radius: 0; }
+    .theme-neoskeleton .btn-submit { background: #4a4a4a; color: #fff; border-radius: 0; }
+    .theme-neoskeleton .contact-card { background: #1a1a1a; border: 1px solid #3a3a3a; border-radius: 0; }
+
+    /* 73: PASTEL DREAM */
+    body.theme-pasteldream { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); color: #2d3436; }
+    .theme-pasteldream .app-container { background: rgba(255,255,255,0.5); backdrop-filter: blur(15px); border-radius: 40px; border: 1px solid rgba(255,255,255,0.6); }
+    .theme-pasteldream input { background: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.8); border-radius: 20px; }
+    .theme-pasteldream .btn-submit { background: #a29bfe; color: #fff; border-radius: 20px; }
+    .theme-pasteldream .contact-card { background: rgba(255,255,255,0.4); border-radius: 22px; }
+
+    /* 74: DARK SOULS */
+    body.theme-darksouls { background: #0a0a0a; color: #8b7b6b; font-family: 'Georgia', serif; }
+    .theme-darksouls .app-container { background: #141414; border: 2px solid #2a1f1a; border-radius: 0; box-shadow: inset 0 0 40px #000000; }
+    .theme-darksouls input { background: #0a0a0a; border: 1px solid #2a1f1a; color: #8b7b6b; border-radius: 0; }
+    .theme-darksouls .btn-submit { background: #5c4a3d; color: #0a0a0a; border-radius: 0; }
+    .theme-darksouls .contact-card { background: #0a0a0a; border: 1px solid #2a1f1a; border-radius: 0; }
+
+    /* 75: BUBBLEGUM */
+    body.theme-bubblegum { background: linear-gradient(135deg, #ff9a9e, #fecfef); color: #2d3436; }
+    .theme-bubblegum .app-container { background: rgba(255,255,255,0.4); backdrop-filter: blur(15px); border-radius: 50px; border: 2px solid rgba(255,255,255,0.5); }
+    .theme-bubblegum input { background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.7); border-radius: 25px; }
+    .theme-bubblegum .btn-submit { background: #fd79a8; color: #fff; border-radius: 25px; }
+    .theme-bubblegum .contact-card { background: rgba(255,255,255,0.3); border-radius: 25px; }
+
+    /* 76: CHROME */
+    body.theme-chrome { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+    .theme-chrome .app-container { background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); border: 2px solid rgba(255,255,255,0.2); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .theme-chrome input { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; color: #fff; }
+    .theme-chrome .btn-submit { background: rgba(255,255,255,0.3); color: #fff; border-radius: 10px; }
+    .theme-chrome .contact-card { background: rgba(255,255,255,0.1); border-radius: 12px; }
+
+    /* 77: MIDNIGHT */
+    body.theme-midnight { background: #0b0b1a; color: #c4b5fd; }
+    .theme-midnight .app-container { background: #141425; border: 1px solid #2a2a4a; border-radius: 20px; box-shadow: 0 0 30px #1a1a3a; }
+    .theme-midnight input { background: #0b0b1a; border: 1px solid #2a2a4a; color: #c4b5fd; border-radius: 10px; }
+    .theme-midnight .btn-submit { background: #4c4c8a; color: #fff; border-radius: 10px; }
+    .theme-midnight .contact-card { background: #0b0b1a; border: 1px solid #2a2a4a; border-radius: 12px; }
+
+    /* 78: GOLDEN HOUR */
+    body.theme-goldenhour { background: linear-gradient(135deg, #f7971e, #ffd200); color: #1a1a1a; }
+    .theme-goldenhour .app-container { background: rgba(255,255,255,0.2); backdrop-filter: blur(15px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.3); }
+    .theme-goldenhour input { background: rgba(255,255,255,0.3); border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; color: #1a1a1a; }
+    .theme-goldenhour .btn-submit { background: #ffd200; color: #1a1a1a; border-radius: 10px; }
+    .theme-goldenhour .contact-card { background: rgba(255,255,255,0.15); border-radius: 12px; }
+
+    /* 79: PIRATE */
+    body.theme-pirate { background: #1a110a; color: #d4a373; font-family: 'Georgia', serif; }
+    .theme-pirate .app-container { background: #2a1a0a; border: 3px solid #8c6a3d; border-radius: 0; box-shadow: inset 0 0 30px #0a0a0a; }
+    .theme-pirate input { background: #1a110a; border: 1px solid #8c6a3d; color: #d4a373; border-radius: 0; }
+    .theme-pirate .btn-submit { background: #8c6a3d; color: #1a110a; border-radius: 0; }
+    .theme-pirate .contact-card { background: #1a110a; border: 1px solid #8c6a3d; border-radius: 0; }
+
+    /* 80: VELVET */
+    body.theme-velvet { background: #1a0a1a; color: #e8d5e8; font-family: 'Georgia', serif; }
+    .theme-velvet .app-container { background: #2a1a2a; border: 1px solid #5a3a5a; border-radius: 20px; box-shadow: 0 0 30px #2a0a2a; }
+    .theme-velvet input { background: #1a0a1a; border: 1px solid #5a3a5a; color: #e8d5e8; border-radius: 10px; }
+    .theme-velvet .btn-submit { background: #7a4a7a; color: #fff; border-radius: 10px; }
+    .theme-velvet .contact-card { background: #1a0a1a; border: 1px solid #5a3a5a; border-radius: 12px; }
+
+    /* 81: AQUA */
+    body.theme-aqua { background: linear-gradient(135deg, #0c2340, #1a5276); color: #a8d8ea; }
+    .theme-aqua .app-container { background: rgba(12,35,64,0.8); border: 1px solid #2e86c1; border-radius: 30px; box-shadow: 0 0 25px #2e86c1; }
+    .theme-aqua input { background: #0c2340; border: 1px solid #2e86c1; color: #a8d8ea; border-radius: 12px; }
+    .theme-aqua .btn-submit { background: #2e86c1; color: #fff; border-radius: 12px; }
+    .theme-aqua .contact-card { background: #0c2340; border: 1px solid #2e86c1; border-radius: 14px; }
+
+    /* 82: BLOOD */
+    body.theme-blood { background: #1a0a0a; color: #e8b4b4; font-family: 'Georgia', serif; }
+    .theme-blood .app-container { background: #2a0a0a; border: 2px solid #8a1a1a; border-radius: 0; box-shadow: inset 0 0 30px #1a0a0a; }
+    .theme-blood input { background: #1a0a0a; border: 1px solid #8a1a1a; color: #e8b4b4; border-radius: 0; }
+    .theme-blood .btn-submit { background: #8a1a1a; color: #fff; border-radius: 0; }
+    .theme-blood .contact-card { background: #1a0a0a; border: 1px solid #8a1a1a; border-radius: 0; }
+
+    /* 83: LUNAR */
+    body.theme-lunar { background: #1a1a2a; color: #c4c4d4; }
+    .theme-lunar .app-container { background: #2a2a3a; border: 1px solid #4a4a5a; border-radius: 30px; box-shadow: 0 0 20px #0a0a1a; }
+    .theme-lunar input { background: #1a1a2a; border: 1px solid #4a4a5a; color: #c4c4d4; border-radius: 12px; }
+    .theme-lunar .btn-submit { background: #5a5a7a; color: #fff; border-radius: 12px; }
+    .theme-lunar .contact-card { background: #1a1a2a; border: 1px solid #4a4a5a; border-radius: 14px; }
+
+    /* 84: TROPICAL */
+    body.theme-tropical { background: linear-gradient(135deg, #11998e, #38ef7d); color: #fff; }
+    .theme-tropical .app-container { background: rgba(0,0,0,0.2); backdrop-filter: blur(12px); border-radius: 30px; border: 1px solid rgba(255,255,255,0.3); }
+    .theme-tropical input { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); border-radius: 14px; color: #fff; }
+    .theme-tropical .btn-submit { background: #38ef7d; color: #000; border-radius: 14px; }
+    .theme-tropical .contact-card { background: rgba(255,255,255,0.1); border-radius: 16px; }
+
+    /* 85: MISTY */
+    body.theme-misty { background: #d4d9e0; color: #2d3436; }
+    .theme-misty .app-container { background: rgba(255,255,255,0.5); backdrop-filter: blur(20px); border-radius: 30px; border: 1px solid rgba(255,255,255,0.6); }
+    .theme-misty input { background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.7); border-radius: 14px; }
+    .theme-misty .btn-submit { background: #2d3436; color: #fff; border-radius: 14px; }
+    .theme-misty .contact-card { background: rgba(255,255,255,0.3); border-radius: 16px; }
+
+    /* 86: GRUNGE */
+    body.theme-grunge { background: #1a1a1a; color: #b4b4b4; font-family: 'Courier New', monospace; }
+    .theme-grunge .app-container { background: #2a2a2a; border: 3px solid #4a4a4a; border-radius: 0; box-shadow: inset 0 0 30px #0a0a0a; }
+    .theme-grunge input { background: #1a1a1a; border: 2px solid #4a4a4a; color: #b4b4b4; border-radius: 0; }
+    .theme-grunge .btn-submit { background: #4a4a4a; color: #fff; border-radius: 0; }
+    .theme-grunge .contact-card { background: #1a1a1a; border: 2px solid #4a4a4a; border-radius: 0; }
+
+    /* 87: NORDIC */
+    body.theme-nordic { background: #e5e9f0; color: #2e3440; }
+    .theme-nordic .app-container { background: #f4f7fc; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
+    .theme-nordic input { background: #e5e9f0; border: 1px solid #d8dee9; border-radius: 10px; }
+    .theme-nordic .btn-submit { background: #4c566a; color: #fff; border-radius: 10px; }
+    .theme-nordic .contact-card { background: #e5e9f0; border-radius: 12px; }
+
+    /* 88: SUNNY */
+    body.theme-sunny { background: #fef9e7; color: #5a4a3a; }
+    .theme-sunny .app-container { background: #fff8e1; border-radius: 30px; box-shadow: 0 15px 30px rgba(0,0,0,0.03); }
+    .theme-sunny input { background: #fef9e7; border: 1px solid #f0e6d2; border-radius: 14px; }
+    .theme-sunny .btn-submit { background: #f4a460; color: #fff; border-radius: 14px; }
+    .theme-sunny .contact-card { background: #fef9e7; border-radius: 16px; }
+
+    /* 89: DUSK */
+    body.theme-dusk { background: linear-gradient(135deg, #2d1b4e, #1a1a2e); color: #c4b5fd; }
+    .theme-dusk .app-container { background: rgba(45,27,78,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(196,181,253,0.2); border-radius: 30px; }
+    .theme-dusk input { background: rgba(45,27,78,0.5); border: 1px solid rgba(196,181,253,0.2); border-radius: 14px; color: #c4b5fd; }
+    .theme-dusk .btn-submit { background: #7c3aed; color: #fff; border-radius: 14px; }
+    .theme-dusk .contact-card { background: rgba(45,27,78,0.4); border-radius: 16px; }
+
+    /* 90: ROYAL */
+    body.theme-royal { background: #0a0a1a; color: #e8d5a0; font-family: 'Georgia', serif; }
+    .theme-royal .app-container { background: #1a1a2a; border: 2px solid #cba135; border-radius: 0; box-shadow: 0 0 30px #cba135; }
+    .theme-royal input { background: #0a0a1a; border: 1px solid #cba135; color: #e8d5a0; border-radius: 0; }
+    .theme-royal .btn-submit { background: #cba135; color: #0a0a1a; border-radius: 0; }
+    .theme-royal .contact-card { background: #0a0a1a; border: 1px solid #cba135; border-radius: 0; }
+
+    /* 91: FOG */
+    body.theme-fog { background: #d4d4d4; color: #2d3436; }
+    .theme-fog .app-container { background: rgba(255,255,255,0.3); backdrop-filter: blur(30px); border-radius: 30px; border: 1px solid rgba(255,255,255,0.5); }
+    .theme-fog input { background: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.6); border-radius: 14px; }
+    .theme-fog .btn-submit { background: #2d3436; color: #fff; border-radius: 14px; }
+    .theme-fog .contact-card { background: rgba(255,255,255,0.2); border-radius: 16px; }
+
+    /* 92: NEON TOKYO */
+    body.theme-neontokyo { background: #0a0a1a; color: #ff00cc; font-family: monospace; }
+    .theme-neontokyo .app-container { background: #1a1a2a; border: 3px solid #00ffff; box-shadow: 0 0 30px #00ffff; border-radius: 0; }
+    .theme-neontokyo input { background: #0a0a1a; border: 1px solid #ff00cc; color: #00ffff; border-radius: 0; }
+    .theme-neontokyo .btn-submit { background: #ff00cc; color: #0a0a1a; border-radius: 0; }
+    .theme-neontokyo .contact-card { background: #0a0a1a; border: 1px solid #ff00cc; border-radius: 0; }
+
+    /* 93: WARM */
+    body.theme-warm { background: #f5e6d3; color: #4a3a2a; }
+    .theme-warm .app-container { background: #faf0e6; border-radius: 30px; box-shadow: 0 10px 25px rgba(74,58,42,0.06); }
+    .theme-warm input { background: #f5e6d3; border: 1px solid #e6d3c0; border-radius: 14px; }
+    .theme-warm .btn-submit { background: #c9a78b; color: #fff; border-radius: 14px; }
+    .theme-warm .contact-card { background: #f5e6d3; border-radius: 16px; }
+
+    /* 94: COOL */
+    body.theme-cool { background: #d5e5f0; color: #2a3a4a; }
+    .theme-cool .app-container { background: #eaf2f8; border-radius: 30px; box-shadow: 0 10px 25px rgba(42,58,74,0.04); }
+    .theme-cool input { background: #d5e5f0; border: 1px solid #c0d5e5; border-radius: 14px; }
+    .theme-cool .btn-submit { background: #6b9ab8; color: #fff; border-radius: 14px; }
+    .theme-cool .contact-card { background: #d5e5f0; border-radius: 16px; }
+
+    /* 95: VIBRANT */
+    body.theme-vibrant { background: linear-gradient(135deg, #f093fb, #f5576c, #4facfe); color: #fff; }
+    .theme-vibrant .app-container { background: rgba(0,0,0,0.2); backdrop-filter: blur(15px); border-radius: 30px; border: 1px solid rgba(255,255,255,0.3); }
+    .theme-vibrant input { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); border-radius: 14px; color: #fff; }
+    .theme-vibrant .btn-submit { background: #4facfe; color: #fff; border-radius: 14px; }
+    .theme-vibrant .contact-card { background: rgba(255,255,255,0.1); border-radius: 16px; }
+
+    /* 96: EARTH */
+    body.theme-earth { background: #3a2a1a; color: #d4c5a0; }
+    .theme-earth .app-container { background: #4a3a2a; border-radius: 20px; box-shadow: inset 0 0 20px #2a1a0a; }
+    .theme-earth input { background: #3a2a1a; border: 1px solid #5a4a3a; color: #d4c5a0; border-radius: 10px; }
+    .theme-earth .btn-submit { background: #8a7a5a; color: #fff; border-radius: 10px; }
+    .theme-earth .contact-card { background: #3a2a1a; border: 1px solid #5a4a3a; border-radius: 12px; }
+
+    /* 97: SOUL */
+    body.theme-soul { background: #1a0a1a; color: #d4b4d4; font-family: 'Georgia', serif; }
+    .theme-soul .app-container { background: #2a1a2a; border: 1px solid #5a3a5a; border-radius: 30px 10px 30px 10px; }
+    .theme-soul input { background: #1a0a1a; border: 1px solid #5a3a5a; color: #d4b4d4; border-radius: 15px 5px 15px 5px; }
+    .theme-soul .btn-submit { background: #7a4a7a; color: #fff; border-radius: 15px 5px 15px 5px; }
+    .theme-soul .contact-card { background: #1a0a1a; border: 1px solid #5a3a5a; border-radius: 15px 5px 15px 5px; }
+
+    /* 98: WHITE LIGHT */
+    body.theme-whitelight { background: #f0f0f0; color: #1a1a1a; }
+    .theme-whitelight .app-container { background: #ffffff; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.02); }
+    .theme-whitelight input { background: #f0f0f0; border: 1px solid #e0e0e0; border-radius: 14px; }
+    .theme-whitelight .btn-submit { background: #1a1a1a; color: #fff; border-radius: 14px; }
+    .theme-whitelight .contact-card { background: #f0f0f0; border-radius: 16px; }
+
+    /* 99: DARK MATTER */
+    body.theme-darkmatter { background: #050505; color: #a0a0a0; font-family: monospace; }
+    .theme-darkmatter .app-container { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 0; box-shadow: 0 0 30px #000; }
+    .theme-darkmatter input { background: #050505; border: 1px solid #1a1a1a; color: #a0a0a0; border-radius: 0; }
+    .theme-darkmatter .btn-submit { background: #1a1a1a; color: #a0a0a0; border-radius: 0; }
+    .theme-darkmatter .contact-card { background: #050505; border: 1px solid #1a1a1a; border-radius: 0; }
+
+    /* 100: LUMINOUS */
+    body.theme-luminous { background: radial-gradient(circle at 30% 30%, #fff7e6, #f5e6d3); color: #2a1a0a; }
+    .theme-luminous .app-container { background: rgba(255,255,255,0.5); backdrop-filter: blur(25px); border-radius: 40px; border: 1px solid rgba(255,255,255,0.6); }
+    .theme-luminous input { background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.7); border-radius: 20px; }
+    .theme-luminous .btn-submit { background: #c9a78b; color: #fff; border-radius: 20px; }
+    .theme-luminous .contact-card { background: rgba(255,255,255,0.3); border-radius: 22px; }
+  </style>
+</head>
+<body class="theme-neumorphism">
+
+  <h1>🎨 100 Estilos UI — Galería Definitiva</h1>
+  <p class="subtitle">50 originales + 50 nuevos = 100 estilos únicos para explorar</p>
+
+  <div class="tabs-nav" id="tabsNav">
+    <!-- Los botones se generarán con JavaScript para evitar sobrecarga manual -->
+  </div>
+
+  <div class="app-container">
+    <h2 class="app-title">Mis Contactos</h2>
+    
+    <form class="contact-form" id="contactForm">
+      <div class="form-group">
+        <label for="name">Nombre</label>
+        <input type="text" id="name" placeholder="Ej. Ana García" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Teléfono</label>
+        <input type="tel" id="phone" placeholder="Ej. +52 55 1234 5678" required>
+      </div>
+      <button type="submit" class="btn-submit">Guardar Contacto</button>
+    </form>
+
+    <div class="contacts-list" id="contactsList"></div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 100 TEMAS (50 originales + 50 nuevos)
+    // ==========================================
+    const themes = [
+      { id: 1, name: 'Neumorfismo', cls: 'neumorphism' },
+      { id: 2, name: 'Glassmorfismo', cls: 'glassmorphism' },
+      { id: 3, name: 'Material', cls: 'material' },
+      { id: 4, name: 'Flat', cls: 'flat' },
+      { id: 5, name: 'Claymorfismo', cls: 'claymorphism' },
+      { id: 6, name: 'Neobrutalismo', cls: 'neobrutalism' },
+      { id: 7, name: 'Modo Oscuro', cls: 'darkmode' },
+      { id: 8, name: 'Estilo Suizo', cls: 'swiss' },
+      { id: 9, name: 'Cyberpunk', cls: 'cyberpunk' },
+      { id: 10, name: 'Bento Grid', cls: 'bento' },
+      { id: 11, name: 'Web 95', cls: 'vaporwave' },
+      { id: 12, name: 'Monocromo', cls: 'monochrome' },
+      { id: 13, name: 'Aurora UI', cls: 'aurora' },
+      { id: 14, name: 'Pixel Art 8-Bit', cls: 'pixelart' },
+      { id: 15, name: 'Editorial', cls: 'editorial' },
+      { id: 16, name: 'Spatial AR', cls: 'spatial' },
+      { id: 17, name: 'Memphis 80s', cls: 'memphis' },
+      { id: 18, name: 'Alto Contraste', cls: 'highcontrast' },
+      { id: 19, name: 'Doodle / Dibujo', cls: 'doodle' },
+      { id: 20, name: 'Industrial', cls: 'industrial' },
+      { id: 21, name: 'Glass Oscuro', cls: 'darkglass' },
+      { id: 22, name: 'Pastel Soft', cls: 'pastel' },
+      { id: 23, name: 'Glitch Art', cls: 'glitch' },
+      { id: 24, name: 'Bio-Orgánico', cls: 'nature' },
+      { id: 25, name: 'Gradient Pop', cls: 'gradientpop' },
+      { id: 26, name: 'Liquid Glass', cls: 'liquidglass' },
+      { id: 27, name: 'Luxury Gold', cls: 'luxury' },
+      { id: 28, name: 'Minecraft / Voxel', cls: 'minecraft' },
+      { id: 29, name: 'Eskeuomorfismo 1.0', cls: 'skeuomorphism' },
+      { id: 30, name: 'Consola CLI', cls: 'terminal' },
+      { id: 31, name: 'Pop Art Comic', cls: 'popart' },
+      { id: 32, name: 'Gótico', cls: 'gothic' },
+      { id: 33, name: 'Plano / Blueprint', cls: 'blueprint' },
+      { id: 34, name: 'Y2K Futuristic', cls: 'y2k' },
+      { id: 35, name: 'Pizarra', cls: 'chalkboard' },
+      { id: 36, name: 'Periódico Viejo', cls: 'newspaper' },
+      { id: 37, name: 'Cartón Reciclado', cls: 'cardboard' },
+      { id: 38, name: 'Luz Neón', cls: 'neonlight' },
+      { id: 39, name: 'Clay Oscuro', cls: 'claydark' },
+      { id: 40, name: 'Papercut Origami', cls: 'papercraft' },
+      { id: 41, name: 'Steampunk Bronce', cls: 'steampunk' },
+      { id: 42, name: 'Synthwave 84', cls: 'synthwave' },
+      { id: 43, name: 'Arcade 16-Bit', cls: 'retroarcade' },
+      { id: 44, name: 'Brutalismo Puro', cls: 'brutalismraw' },
+      { id: 45, name: 'Holograma Sci-Fi', cls: 'hologram' },
+      { id: 46, name: 'Cottagecore', cls: 'cozycottage' },
+      { id: 47, name: 'Matrix Green', cls: 'matrix' },
+      { id: 48, name: 'Acuarela', cls: 'watercolor' },
+      { id: 49, name: 'Cyberpunk Tech', cls: 'cyberpunkdark' },
+      { id: 50, name: 'Minimal Glass', cls: 'minimalglass' },
+      // ===== NUEVOS 50 (51-100) =====
+      { id: 51, name: 'Acid Wave', cls: 'acidwave' },
+      { id: 52, name: 'Bauhaus', cls: 'bauhaus' },
+      { id: 53, name: 'Sunset', cls: 'sunset' },
+      { id: 54, name: 'Ocean Deep', cls: 'ocean' },
+      { id: 55, name: 'Dreamy', cls: 'dreamy' },
+      { id: 56, name: 'Graffiti', cls: 'graffiti' },
+      { id: 57, name: 'Avant Garde', cls: 'avantgarde' },
+      { id: 58, name: 'Candy', cls: 'candy' },
+      { id: 59, name: 'Dark Academia', cls: 'darkacademia' },
+      { id: 60, name: 'Zen', cls: 'zen' },
+      { id: 61, name: 'Retro Wave 2', cls: 'retrowave2' },
+      { id: 62, name: 'Snow', cls: 'snow' },
+      { id: 63, name: 'Elegant Dark', cls: 'elegantdark' },
+      { id: 64, name: 'Vintage 70s', cls: 'vintage70s' },
+      { id: 65, name: 'Space', cls: 'space' },
+      { id: 66, name: 'Coffee', cls: 'coffee' },
+      { id: 67, name: 'Liquid Metal', cls: 'liquidmetal' },
+      { id: 68, name: 'Sand', cls: 'sand' },
+      { id: 69, name: 'Frost', cls: 'frost' },
+      { id: 70, name: 'Jungle', cls: 'jungle' },
+      { id: 71, name: 'Lavender', cls: 'lavender' },
+      { id: 72, name: 'Neo-Skeleton', cls: 'neoskeleton' },
+      { id: 73, name: 'Pastel Dream', cls: 'pasteldream' },
+      { id: 74, name: 'Dark Souls', cls: 'darksouls' },
+      { id: 75, name: 'Bubblegum', cls: 'bubblegum' },
+      { id: 76, name: 'Chrome', cls: 'chrome' },
+      { id: 77, name: 'Midnight', cls: 'midnight' },
+      { id: 78, name: 'Golden Hour', cls: 'goldenhour' },
+      { id: 79, name: 'Pirate', cls: 'pirate' },
+      { id: 80, name: 'Velvet', cls: 'velvet' },
+      { id: 81, name: 'Aqua', cls: 'aqua' },
+      { id: 82, name: 'Blood', cls: 'blood' },
+      { id: 83, name: 'Lunar', cls: 'lunar' },
+      { id: 84, name: 'Tropical', cls: 'tropical' },
+      { id: 85, name: 'Misty', cls: 'misty' },
+      { id: 86, name: 'Grunge', cls: 'grunge' },
+      { id: 87, name: 'Nordic', cls: 'nordic' },
+      { id: 88, name: 'Sunny', cls: 'sunny' },
+      { id: 89, name: 'Dusk', cls: 'dusk' },
+      { id: 90, name: 'Royal', cls: 'royal' },
+      { id: 91, name: 'Fog', cls: 'fog' },
+      { id: 92, name: 'Neon Tokyo', cls: 'neontokyo' },
+      { id: 93, name: 'Warm', cls: 'warm' },
+      { id: 94, name: 'Cool', cls: 'cool' },
+      { id: 95, name: 'Vibrant', cls: 'vibrant' },
+      { id: 96, name: 'Earth', cls: 'earth' },
+      { id: 97, name: 'Soul', cls: 'soul' },
+      { id: 98, name: 'White Light', cls: 'whitelight' },
+      { id: 99, name: 'Dark Matter', cls: 'darkmatter' },
+      { id: 100, name: 'Luminous', cls: 'luminous' }
+    ];
+
+    // ==========================================
+    // GENERAR PESTAÑAS
+    // ==========================================
+    const tabsNav = document.getElementById('tabsNav');
+    themes.forEach((t, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn' + (index === 0 ? ' active' : '');
+      btn.textContent = t.id + '. ' + t.name;
+      btn.onclick = function() { switchTheme(t.cls, this); };
+      tabsNav.appendChild(btn);
+    });
+
+    // ==========================================
+    // SWITCH THEME
+    // ==========================================
+    function switchTheme(themeName, btnElement) {
+      document.body.className = `theme-${themeName}`;
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+    }
+
+    // ==========================================
+    // APP DE CONTACTOS (sin cambios)
+    // ==========================================
+    const contactForm = document.getElementById('contactForm');
+    const contactsList = document.getElementById('contactsList');
+
+    let contacts = [
+      { id: 1, name: 'Carlos Mendoza', phone: '+52 55 8765 4321' },
+      { id: 2, name: 'Sofia Torres', phone: '+52 55 3456 7890' }
+    ];
+
+    function renderContacts() {
+      contactsList.innerHTML = '';
+      contacts.forEach(contact => {
+        const card = document.createElement('div');
+        card.className = 'contact-card';
+        card.innerHTML = `
+          <div class="contact-info">
+            <h4>${contact.name}</h4>
+            <p>${contact.phone}</p>
+          </div>
+          <button class="btn-delete" onclick="deleteContact(${contact.id})" title="Eliminar">✕</button>
+        `;
+        contactsList.appendChild(card);
+      });
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('name');
+      const phoneInput = document.getElementById('phone');
+
+      contacts.push({
+        id: Date.now(),
+        name: nameInput.value,
+        phone: phoneInput.value
+      });
+
+      renderContacts();
+      nameInput.value = '';
+      phoneInput.value = '';
+    });
+
+    function deleteContact(id) {
+      contacts = contacts.filter(c => c.id !== id);
+      renderContacts();
+    }
+
+    renderContacts();
+  </script>
+</body>
+</html>
